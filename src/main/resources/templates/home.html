@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .carte {
+            background: white;
+            padding: 40px 36px;
+            border-radius: 12px;
+            width: 420px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        h1 { color: #1a237e; margin-bottom: 10px; }
+        p { color: #666; margin-bottom: 28px; font-size: 14px; }
+
+        .boutons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        a.btn {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        a.btn:hover { opacity: 0.85; }
+
+        .btn-user { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .btn-admin { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+        .btn-logout { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="carte">
+    <h1>Tableau de bord</h1>
+    <p>Connexion réussie. Choisissez votre espace :</p>
+
+    <div class="boutons">
+        <a th:href="@{/user/dashboard}" class="btn btn-user">Espace Utilisateur</a>
+        <a th:href="@{/admin/dashboard}" class="btn btn-admin">Espace Administrateur</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
